@@ -259,6 +259,43 @@
 			response.style.backgroundColor = isError ? 'rgba(187,76,40,.08)' : 'rgba(106,144,130,.08)';
 		}
 
+		/* Campaign tracking: UTM tags from the landing URL (kept for the visit) and the HubSpot visitor cookie. */
+		var utmKeys = [ 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content' ];
+		var utm = {};
+		try {
+			var params = new URLSearchParams( window.location.search );
+			var stored = JSON.parse( window.sessionStorage.getItem( 'cc_utm' ) || '{}' );
+			utmKeys.forEach( function ( key ) {
+				var value = params.get( key ) || stored[ key ] || '';
+				if ( value ) {
+					utm[ key ] = value.slice( 0, 255 );
+				}
+			} );
+			if ( Object.keys( utm ).length ) {
+				window.sessionStorage.setItem( 'cc_utm', JSON.stringify( utm ) );
+			}
+		} catch ( e ) {}
+
+		function hubspotCookie() {
+			var match = document.cookie.match( /(?:^|;\s*)hubspotutk=([^;]+)/ );
+			return match ? decodeURIComponent( match[1] ) : '';
+		}
+
+		function utmFields() {
+			return Object.keys( utm ).map( function ( key ) {
+				return { name: key, value: utm[ key ] };
+			} );
+		}
+
+		function trackingContext() {
+			var context = { pageUri: window.location.href, pageName: document.title };
+			var hutk = hubspotCookie();
+			if ( hutk ) {
+				context.hutk = hutk;
+			}
+			return context;
+		}
+
 		form.addEventListener( 'submit', function ( event ) {
 			event.preventDefault();
 
@@ -284,7 +321,7 @@
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify( {
-					fields: [
+					fields: utmFields().concat( [
 						{ name: 'firstname', value: firstName },
 						{ name: 'lastname', value: lastName },
 						{ name: 'email', value: email },
@@ -292,8 +329,8 @@
 						{ name: 'company', value: String( data.get( 'company' ) || '' ) },
 						{ name: 'all_interests_that_apply', value: String( data.get( 'serviceType' ) || '' ) },
 						{ name: 'message', value: buildMessage() },
-					],
-					context: { pageUri: window.location.href, pageName: document.title },
+					] ),
+					context: trackingContext(),
 				} ),
 			} )
 				.then( function ( result ) {
