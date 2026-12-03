@@ -1,55 +1,45 @@
-# Complete Controller — New CPA Partners page
+# Complete Controller — CPA Partner Program Page
 
-[Earlier CPA page](https://github.com/tbmaui/cc-landing-cpa-partners) · [Install downloads](https://github.com/tbmaui/cc-landing-cpa-partners-new/releases/latest)
+[View page in your browser](https://tbmaui.github.io/cc-landing-cpa-partners-new/)
 
-This separate repository contains the new page supplied in `complete-controller-cpa-partners-new.zip`, in both React and native WordPress formats. The earlier CPA page stays in its original repository.
+Open the link above to see the styled HTML page with its bundled fonts and images. No download or HTML viewer is needed.
 
-| Folder | Contents |
-| --- | --- |
-| `react/` | Maintained TanStack Start / React application, photographs, local brand fonts, server function and supplied SQL migration. |
-| `wordpress/` | Native Gutenberg full-page starter, twelve reusable sections, scoped CSS, vanilla JavaScript and WordPress form handler. |
-| `source/react-export/` | Unchanged original ZIP contents, with file hashes in `source/provenance.json`. |
-| `tools/` | Conversion and local verification scripts. |
+This is the current CPA page, built from Brittany's approved Lovable design ("Bookkeeping Built for CPAs"). **It replaces the older `cc-landing-cpa-partners` package**, which came from an earlier design and still has placeholder program terms.
 
-Both maintained versions use Old Standard TT and Montserrat. The WordPress version keeps the React page's sections and copy; the host theme supplies its navigation and footer. React is not required to render the WordPress page. Page-specific filenames and pattern slugs keep this version separate from the earlier CPA page.
+To download: **Code → Download ZIP**, then use the `html/` folder.
 
-## WordPress installation
+## Choose a format
 
-1. Download `cc-modern-1.3.16.zip` from Releases. This is the complete installable theme; `wordpress/` alone is an integration overlay.
-2. Back up the existing theme and page, then upload the theme ZIP through Appearance → Themes → Add New → Upload Theme.
-3. Create a review draft with the **Full Width** template and insert **Page — CPA Partners New** from **CC — Whole Page Starters**. The twelve sections are also available individually in the appropriate CC pattern categories.
-4. Alternatively, Tools → CC Starter Pages can create the `/cpa-partners-new/` draft. It skips existing URLs and does not replace the earlier CPA page.
-5. Configure and verify form delivery before publishing. Preserve existing site-specific edits.
+| Option | Files | Use |
+|---|---|---|
+| Plain HTML | `html/index.html` and `html/page-imports/` | A complete page-content document. No WordPress, PHP, React or npm needed. |
+| HTML fragment | `html/content.html` and `html/page-imports/` | Place the page under the site's own header and footer; load its scoped CSS and JavaScript as described in `html/README.md`. |
+| WordPress | `wordpress/` | Page-specific files plus shared snapshots for an existing cc-modern installation. Pattern slug `cc-modern/page-cpa-partners-new`. Not an installable theme on its own. |
 
-See [WordPress integration details](wordpress/README.md), including form configuration. The theme archive includes both CPA starters.
+The host page must start with `<!DOCTYPE html>`. Without it the browser falls into quirks mode and sections can stretch to the height of the window.
 
-## React development
+The HTML contains page content only; the live site supplies its header, footer and navigation. CSS is scoped to the page wrapper, and every asset filename starts with `cpa-partners-new-` so it can share `/page-imports/` with the other page packages.
 
-Use Node.js 22.13 or newer:
+## What changed from the Lovable design
 
-```sh
-cd react
-npm ci
-npm run dev
-```
+- Fonts use the approved brand set (Old Standard TT and Montserrat). The Lovable draft used EB Garamond and Figtree. Colours already matched the brand palette.
+- The Lovable preview header and footer are left out.
+- The Lovable form saved to a Lovable database. It now submits to HubSpot like the other landing pages, through the site's standard consultation form. It keeps the design's fields: name, work email, phone, firm name, how many clients they might refer, a message and "Send me the CPA Partnership Guide". The referral count and guide request are added to the top of the HubSpot message (headed "CPA partner enquiry"), so no new HubSpot fields are needed. Phone is required, as on the other pages.
+- Every "Let's Talk" style button scrolls to the form. The two "CPA Partnership Guide" buttons also tick the guide box. "Explore the CPA Partner Program" scrolls to the partnership steps.
+- FAQ structured data (FAQPage) is included for search.
 
-Copy `.env.example` to an ignored local `.env` and set the backend values when testing lead delivery. Apply the supplied SQL migration to the chosen database before enabling submissions. Use `npm run build`, `npm test`, `npm run lint` and `npx tsc --noEmit` to check changes. The npm lockfile is authoritative; the original Bun lockfile is retained under `source/react-export/`.
+All page copy, testimonials and FAQ answers are unchanged from the design. The original Lovable files are preserved under `source/reference-app/`.
 
-## Updating the conversion
-
-Build React and start its local development server, then run:
+## Updating and checking the page
 
 ```sh
-python -m pip install -r tools/requirements.txt
-cd react && npx playwright install chromium && cd ..
-python tools/capture-react.py --url http://127.0.0.1:5187/
-python tools/convert-react.py
-node tools/serialize-blocks.cjs
 node tools/validate-blocks.js
+python -m pip install -r tools/requirements-export.txt
+python tools/export_html.py
+python -m pip install -r tools/requirements-check.txt
+python tools/check-delivery.py --repo .
 ```
 
-The serializer uses the actual WordPress block editor to generate canonical native markup. Set `CC_WORDPRESS_URL`, `CC_TEST_USER` and `CC_TEST_PASSWORD` for an isolated local WordPress install. `CC_CHROMIUM_PATH` can select an existing Chromium binary. The scripts also support the established local review cache. Keep credentials outside Git. Maintain the WordPress-only form handler and interactions under `wordpress/inc/` and `wordpress/assets/js/`.
+The WordPress pattern passes block validation and PHP syntax checks. It has not yet been opened in a live WordPress editor. HTML layout checks cover 390, 768, 1024, 1440 and 1920px, with no horizontal overflow, broken images or font leaks into the host page. The form was tested with the HubSpot request intercepted, so no test leads were sent.
 
-The page and twelve sections passed the real WordPress 6.6.3 editor with zero invalid blocks. Responsive checks cover 390, 768, 1024, 1440 and 1920 pixels. FAQ behavior, guide preference, validation, failed submission recovery, success UI and the no-JavaScript POST flow are checked locally with intercepted backend responses. No production leads are sent by these checks.
-
-Creating this repository does not configure production form delivery, replace a live WordPress page or connect this separate repository to the original Lovable project.
+See `html/README.md` for asset paths and embedding. Follow `WRITING-STYLE.md` for copy changes.

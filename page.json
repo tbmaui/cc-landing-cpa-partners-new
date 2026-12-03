@@ -1,17 +1,28 @@
 {
-  "page": "CPA Partners — New",
+  "page": "CPA Partner Program",
   "repository": "tbmaui/cc-landing-cpa-partners-new",
-  "react_directory": "react",
-  "wordpress_directory": "wordpress",
+  "source_file": "complete-controller-cpa-partners_v2 (1).zip",
+  "source_sha256": "278936d1b98023dd6f2aad08ce9c7885236b4a55a454be87952c71270a67b2e6",
   "wordpress_pattern": "cc-modern/page-cpa-partners-new",
-  "wordpress_status": "validated",
+  "wordpress_status": "pattern validated; not yet inspected in the WordPress editor",
   "theme_dependency": {
     "repository": "tbmaui/complete-controller-modern-theme",
-    "minimum_reviewed_version": "1.3.16"
+    "minimum_reviewed_version": "1.3.15"
   },
-  "source_archive": "complete-controller-cpa-partners-new.zip",
-  "source_sha256": "7ecf9a46aab4a57d9bc9ebec6419cca6de38e7220323a832eac0b61ac69d20dd",
-  "delivery_version": "v1.0.0",
-  "review_date": "2026-11-24",
-  "previous_repository": "tbmaui/cc-landing-cpa-partners"
+  "review_date": "2026-12-03",
+  "prototype_repository": null,
+  "html_version": {
+    "directory": "html",
+    "standalone": "html/index.html",
+    "fragment": "html/content.html",
+    "wordpress_runtime_required": false,
+    "assets": "html/page-imports",
+    "asset_base": "/page-imports",
+    "font_aliases": {
+      "Montserrat": "CC HTML cpa-partners-new Montserrat",
+      "Old Standard TT": "CC HTML cpa-partners-new Old Standard TT"
+    }
+  },
+  "delivery_version": "v1.1.2",
+  "html_description": "CPA Partner Program: bookkeeping support for CPA firms, five-step partnership, CPA testimonials, FAQ and partner enquiry form."
 }

@@ -18,7 +18,7 @@
 const fs = require( 'fs' );
 const path = require( 'path' );
 
-const ROOT = path.resolve( __dirname, '../wordpress' );
+const ROOT = path.resolve( __dirname, '..', 'wordpress' );
 const DIRS = [ 'patterns', 'templates', 'parts' ];
 
 // Matches an opening, closing or self-closing block comment.

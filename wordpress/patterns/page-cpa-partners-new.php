@@ -1,846 +1,550 @@
 <?php
 /**
- * Title: Page — CPA Partners New
+ * Title: Page — CPA Partner Program
  * Slug: cc-modern/page-cpa-partners-new
  * Categories: cc-page-starters
  * Block Types: core/post-content
  * Post Types: page
- * Description: Native editable blocks converted from the supplied new CPA Partners React page.
- * Viewport Width: 1440
+ * Description: CPA Partner Program page from Brittany's approved Lovable design ("Bookkeeping Built for CPAs"): photo hero, trust strip, problem band, five benefits, five-step partnership, what we handle, CPA testimonials, technology, getting started, FAQ, closing call to action and partner enquiry form.
+ * Keywords: cpa, partner, referral, accounting firm, bookkeeping, full page
+ * Viewport Width: 1400
  *
  * @package cc-modern
  */
+
+if ( ! function_exists( 'cc_modern_cpa_icon' ) ) {
+	/**
+	 * Outline icons used by the approved CPA design (Lucide, ISC licence).
+	 *
+	 * @param string $name Icon key.
+	 * @return string Inline SVG markup.
+	 */
+	function cc_modern_cpa_icon( $name ) {
+		$paths = array(
+			'users'     => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+			'shield'    => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+			'calendar'  => '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+			'handshake' => '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+			'sparkles'  => '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+			'chart'     => '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+			'headset'   => '<path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/>',
+			'bot'       => '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
+			'check'     => '<path d="M20 6 9 17l-5-5"/>',
+			'star'      => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/>',
+		);
+		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+	}
+
+	/**
+	 * A row of buttons. Each entry is array( label, href, variant, extra class ). Variant is '' (orange), 'ghost' (outline on dark), 'outline' (green outline) or 'brand' (solid green).
+	 *
+	 * @param array  $buttons Button definitions.
+	 * @param string $extra   Extra class names on the row.
+	 * @return string Block markup.
+	 */
+	function cc_modern_cpa_buttons( $buttons, $extra = '' ) {
+		$class = trim( 'cc-actions ' . $extra );
+		$out   = '<!-- wp:buttons {"className":"' . $class . '"} -->' . "\n" . '<div class="wp-block-buttons ' . $class . '">' . "\n";
+		foreach ( $buttons as $b ) {
+			$bclass = 'cc-btn cc-cpa-btn' . ( empty( $b[2] ) ? '' : ' cc-btn--' . $b[2] ) . ( empty( $b[3] ) ? '' : ' ' . $b[3] );
+			$out   .= '<!-- wp:button {"className":"' . $bclass . '"} -->' . "\n"
+				. '<div class="wp-block-button ' . $bclass . '"><a class="wp-block-button__link wp-element-button" href="' . esc_attr( $b[1] ) . '">' . esc_html( $b[0] ) . "</a></div>\n"
+				. "<!-- /wp:button -->\n";
+		}
+		return $out . "</div>\n<!-- /wp:buttons -->\n";
+	}
+
+	/**
+	 * A plain paragraph block.
+	 *
+	 * @param string $text  Paragraph text.
+	 * @param string $class Optional class name.
+	 * @return string Block markup.
+	 */
+	function cc_modern_cpa_p( $text, $class = '' ) {
+		if ( '' === $class ) {
+			return "<!-- wp:paragraph -->\n<p>" . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n";
+		}
+		return '<!-- wp:paragraph {"className":"' . $class . '"} -->' . "\n" . '<p class="' . $class . '">' . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n";
+	}
+
+	/**
+	 * An inline icon wrapped in an HTML block.
+	 *
+	 * @param string $name  Icon key.
+	 * @param string $class Wrapper class.
+	 * @return string Block markup.
+	 */
+	function cc_modern_cpa_iconblock( $name, $class ) {
+		return "<!-- wp:html -->\n" . '<span class="' . esc_attr( $class ) . '">' . cc_modern_cpa_icon( $name ) . "</span>\n<!-- /wp:html -->\n";
+	}
+
+	/**
+	 * A level-3 heading block.
+	 *
+	 * @param string $text  Heading text.
+	 * @param string $class Optional class name.
+	 * @return string Block markup.
+	 */
+	function cc_modern_cpa_h3( $text, $class = '' ) {
+		if ( '' === $class ) {
+			return '<!-- wp:heading {"level":3} -->' . "\n" . '<h3 class="wp-block-heading">' . esc_html( $text ) . "</h3>\n<!-- /wp:heading -->\n";
+		}
+		return '<!-- wp:heading {"level":3,"className":"' . $class . '"} -->' . "\n" . '<h3 class="wp-block-heading ' . $class . '">' . esc_html( $text ) . "</h3>\n<!-- /wp:heading -->\n";
+	}
+}
+
+$cc_cpa_talk = '#consultation';
+
+$cc_cpa_benefits = array(
+	array( 'users', __( 'Expand Capacity Without Expanding Headcount', 'cc-modern' ), __( 'Support more clients without adding another full-time bookkeeper to your payroll. We provide ongoing bookkeeping support that helps your firm manage growing demand.', 'cc-modern' ) ),
+	array( 'shield', __( 'Spend Less Time Cleaning Up Books', 'cc-modern' ), __( 'Reduce the scramble of missing transactions, unreconciled accounts, and inconsistent records. Organized bookkeeping helps your team work with more dependable financial information.', 'cc-modern' ) ),
+	array( 'calendar', __( 'Make Tax Season Less Reactive', 'cc-modern' ), __( 'When bookkeeping stays current throughout the year, your team can spend less time reconstructing financial activity and more time preparing returns and developing tax strategies.', 'cc-modern' ) ),
+	array( 'handshake', __( 'Keep Your Client Relationships Strong', 'cc-modern' ), __( "You're the trusted advisor. We're the bookkeeping partner. We work directly with your clients while keeping your firm informed and involved in the financial picture.", 'cc-modern' ) ),
+	array( 'sparkles', __( 'Take High-Maintenance Bookkeeping Off Your Plate', 'cc-modern' ), __( 'Every firm has clients who need extra attention. We help organize their financial processes, address bookkeeping backlogs, and establish more consistent day-to-day support.', 'cc-modern' ) ),
+);
+
+$cc_cpa_steps = array(
+	array( __( 'You Introduce Us', 'cc-modern' ), __( 'When a client needs bookkeeping support, you introduce Complete Controller as a trusted resource.', 'cc-modern' ) ),
+	array( __( 'We Learn What the Client Needs', 'cc-modern' ), __( "We evaluate the client's bookkeeping situation, identify outstanding issues, and discuss the support needed moving forward.", 'cc-modern' ) ),
+	array( __( 'We Handle the Day-to-Day Work', 'cc-modern' ), __( 'Our team manages the agreed-upon bookkeeping responsibilities, including transaction management, reconciliations, and ongoing financial reporting.', 'cc-modern' ) ),
+	array( __( 'You Stay the Trusted Advisor', 'cc-modern' ), __( "Your firm continues providing tax, advisory, and strategic guidance while staying connected to the client's financial information.", 'cc-modern' ) ),
+	array( __( 'We Keep Working Together', 'cc-modern' ), __( "As your clients' needs evolve, we collaborate to support more organized financial operations and smoother communication.", 'cc-modern' ) ),
+);
+
+$cc_cpa_handles = array(
+	array( __( 'Transaction management', 'cc-modern' ), __( 'Organizing and recording day-to-day financial activity.', 'cc-modern' ) ),
+	array( __( 'Bank and account reconciliations', 'cc-modern' ), __( 'Helping identify discrepancies and maintain consistent records.', 'cc-modern' ) ),
+	array( __( 'Monthly financial reporting', 'cc-modern' ), __( 'Providing organized financial information for business decisions and CPA review.', 'cc-modern' ) ),
+	array( __( 'Bookkeeping cleanup and catch-up', 'cc-modern' ), __( 'Addressing backlogs, inconsistencies, and outstanding bookkeeping issues.', 'cc-modern' ) ),
+	array( __( 'Ongoing bookkeeping management', 'cc-modern' ), __( 'Supporting regular financial workflows and record maintenance.', 'cc-modern' ) ),
+	array( __( 'Collaborative financial access', 'cc-modern' ), __( 'Helping CPAs stay connected to the financial information they need.', 'cc-modern' ) ),
+);
+
+$cc_cpa_testimonials = array(
+	array( 'Bob King, CPA', 'Hall & Company', __( "To start I gave Complete Controller one of my most challenging clients. That client used to call me all the time with one fire-drill after another. My best testimony to Complete Controller's expertise and ability to win over the toughest cases is just this: That client doesn't call me all the time anymore! They are a great resource for my firm.", 'cc-modern' ) ),
+	array( 'Jason Bennett, CPA', 'Baroldi & Associates', __( "Complete Controller's work is clean and requires only very minimal adjustments. This makes our job easier. I can see why our client changed bookkeeping services.", 'cc-modern' ) ),
+	array( 'Rob Henderson, CPA, MST', 'Windes', __( 'It sounds like we have referred several clients to Complete Controller and they are all happy. Everyone here knows who you are and what you do so we are referring all of our bookkeeping to Complete Controller. Thank you for your help and being a trusted resource to our clients.', 'cc-modern' ) ),
+);
+
+$cc_cpa_tech = array(
+	array( 'chart', __( 'Financial Visibility', 'cc-modern' ), __( 'Access organized financial records and reporting through our cloud-based platform, helping your team review client financial activity without unnecessary back-and-forth.', 'cc-modern' ) ),
+	array( 'headset', __( 'Real Human Support', 'cc-modern' ), __( 'Our U.S.-based bookkeeping professionals work directly with clients and collaborate with CPA partners when questions or financial issues arise.', 'cc-modern' ) ),
+	array( 'bot', __( 'Meet CAS-i, Your AI Concierge', 'cc-modern' ), __( 'CAS-i brings an additional layer of technology-enabled support to the Complete Controller experience, helping users access assistance and financial information.', 'cc-modern' ) ),
+);
+
+$cc_cpa_start = array(
+	array( __( "Tell Us What's Happening", 'cc-modern' ), __( "We'll learn about your firm, your clients, and the bookkeeping challenges creating extra work.", 'cc-modern' ) ),
+	array( __( 'Review a Sample Set of Books', 'cc-modern' ), __( "We'll review a sample set of client books at no cost to help identify bookkeeping needs and potential next steps.", 'cc-modern' ) ),
+	array( __( 'Explore the Right Support', 'cc-modern' ), __( "We'll discuss how Complete Controller can help and which responsibilities make sense to transition.", 'cc-modern' ) ),
+	array( __( "Move Forward When You're Ready", 'cc-modern' ), __( 'You decide which clients to introduce and when to begin.', 'cc-modern' ) ),
+);
+
+$cc_cpa_faqs = array(
+	array( __( 'How does Complete Controller work with CPA firms?', 'cc-modern' ), __( 'Complete Controller provides outsourced bookkeeping and accounting support for clients referred by CPA firms. We manage the agreed-upon day-to-day bookkeeping responsibilities while the CPA firm continues handling tax, advisory, and strategic services.', 'cc-modern' ) ),
+	array( __( 'Will we lose control of our client relationships?', 'cc-modern' ), __( "No. Your firm remains the client's trusted tax and advisory resource. Complete Controller works alongside your practice as a bookkeeping partner, with clear responsibilities and ongoing collaboration.", 'cc-modern' ) ),
+	array( __( 'Does Complete Controller offer white-label bookkeeping?', 'cc-modern' ), __( 'No. Complete Controller does not white-label its services. Clients are introduced to us as a trusted bookkeeping partner, creating transparency about who handles their financial records.', 'cc-modern' ) ),
+	array( __( 'Can you help with clients whose books are behind?', 'cc-modern' ), __( 'Yes. We work with clients who need bookkeeping cleanup, catch-up services, and ongoing financial management. We review their current records to determine the work needed to establish a more consistent bookkeeping process.', 'cc-modern' ) ),
+	array( __( 'Can we refer just one client?', 'cc-modern' ), __( 'Absolutely. You can start with one client and evaluate the partnership before introducing others.', 'cc-modern' ) ),
+	array( __( 'How does outsourcing bookkeeping help a CPA firm grow?', 'cc-modern' ), __( 'A reliable bookkeeping partner can help CPA firms support additional clients without building out the same level of internal bookkeeping capacity. It can also free up time for tax planning, advisory work, and client relationship management.', 'cc-modern' ) ),
+	array( __( 'Will our firm still have access to client financial information?', 'cc-modern' ), __( "Complete Controller's cloud-based platform supports collaborative access to financial information, allowing CPA partners to review client records and work with the bookkeeping team.", 'cc-modern' ) ),
+	array( __( 'Is there a setup fee for referred clients?', 'cc-modern' ), __( 'Complete Controller currently describes a waived setup fee for direct CPA referrals. Specific pricing and engagement terms should be confirmed during the partnership conversation.', 'cc-modern' ) ),
+	array( __( 'What types of CPA firms benefit from this partnership?', 'cc-modern' ), __( 'CPA firms that want to reduce bookkeeping workload, support clients with ongoing accounting needs, minimize cleanup work, or dedicate more internal resources to tax and advisory services may benefit from working with Complete Controller.', 'cc-modern' ) ),
+	array( __( 'How do we get started?', 'cc-modern' ), __( "Schedule a conversation with our team. We'll learn about your firm's needs, discuss potential client referrals, and explore how the partnership could work.", 'cc-modern' ) ),
+);
+
 ?>
-<!-- wp:group {"templateLock":"contentOnly","align":"full","className":"cc-cpa-new-page min-h-screen bg-background","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull cc-cpa-new-page min-h-screen bg-background"><!-- wp:group {"tagName":"section","className":"relative flex min-h-[clamp(640px,88vh,920px)] items-center overflow-hidden","layout":{"type":"default"}} -->
-<section class="wp-block-group relative flex min-h-[clamp(640px,88vh,920px)] items-center overflow-hidden"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"absolute inset-0 h-full w-full object-cover"} -->
-<figure class="wp-block-image size-full absolute inset-0 h-full w-full object-cover"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners-new-hero.jpg' ); ?>" alt="CPA and bookkeeper collaborating over client financials"/></figure>
+<!-- wp:group {"className":"cc-starter-page cc-starter-page--cpa","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-starter-page cc-starter-page--cpa">
+
+<!-- wp:group {"tagName":"section","className":"cc-section cc-cpa-hero","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-cpa-hero">
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cc-cpa-hero__media"} -->
+<figure class="wp-block-image size-full cc-cpa-hero__media"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners/hero.jpg' ); ?>" alt="<?php esc_attr_e( 'CPA and bookkeeper collaborating over client financials', 'cc-modern' ); ?>" width="1920" height="1088"/></figure>
 <!-- /wp:image -->
-
-<!-- wp:group {"className":"hero-overlay absolute inset-0","layout":{"type":"default"}} -->
-<div class="wp-block-group hero-overlay absolute inset-0"></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"container-cc relative z-10 py-32 text-inverse","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc relative z-10 py-32 text-inverse"><!-- wp:paragraph {"className":"eyebrow font-normal text-primary"} -->
-<p class="eyebrow font-normal text-primary">CPA Partner Program</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":1,"className":"mt-5 max-w-[14ch]"} -->
-<h1 class="wp-block-heading mt-5 max-w-[14ch]">Bookkeeping Built for CPAs</h1>
+<!-- wp:group {"className":"cc-container cc-cpa-hero__copy","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container cc-cpa-hero__copy">
+<?php echo cc_modern_cpa_p( __( 'CPA Partner Program', 'cc-modern' ), 'cc-eyebrow cc-cpa-eyebrow--accent' ); ?>
+<!-- wp:heading {"level":1} -->
+<h1 class="wp-block-heading"><?php esc_html_e( 'Bookkeeping Built for CPAs', 'cc-modern' ); ?></h1>
 <!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-6 max-w-2xl font-display text-2xl italic text-inverse-muted md:text-[2rem] md:leading-tight"} -->
-<p class="mt-6 max-w-2xl font-display text-2xl italic text-inverse-muted md:text-[2rem] md:leading-tight">More capacity. Cleaner books. Less on your plate.</p>
+<?php
+echo cc_modern_cpa_p( __( 'More capacity. Cleaner books. Less on your plate.', 'cc-modern' ), 'cc-cpa-tagline' );
+echo cc_modern_cpa_p( __( 'Your clients need reliable bookkeeping. Your team needs room to focus on higher-value work.', 'cc-modern' ), 'cc-cpa-lead cc-cpa-lead--large' );
+echo cc_modern_cpa_p( __( "Complete Controller partners with CPA firms to handle day-to-day bookkeeping, reduce cleanup headaches, and keep client financials organized without adding to your team's workload.", 'cc-modern' ), 'cc-cpa-lead' );
+echo cc_modern_cpa_buttons(
+	array(
+		array( __( "Let's Talk About Your Firm", 'cc-modern' ), $cc_cpa_talk, '' ),
+		array( __( 'Explore the CPA Partner Program', 'cc-modern' ), '#how', 'ghost' ),
+	)
+);
+?>
+<!-- wp:paragraph {"className":"cc-cpa-hero__note"} -->
+<p class="cc-cpa-hero__note"><strong><?php esc_html_e( 'Real people. Real conversations. Real collaboration.', 'cc-modern' ); ?></strong> <?php esc_html_e( 'A dedicated U.S.-based team that works alongside your firm, supports your clients, and keeps you in the loop.', 'cc-modern' ); ?></p>
 <!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"mt-6 max-w-xl text-lg text-inverse-muted"} -->
-<p class="mt-6 max-w-xl text-lg text-inverse-muted">Your clients need reliable bookkeeping. Your team needs room to focus on higher-value work.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"mt-4 max-w-xl text-inverse-muted"} -->
-<p class="mt-4 max-w-xl text-inverse-muted">Complete Controller partners with CPA firms to handle day-to-day bookkeeping, reduce cleanup headaches, and keep client financials organized without adding to your team's workload.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"className":"mt-10 flex flex-col gap-4 sm:flex-row","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-10 flex flex-col gap-4 sm:flex-row"><!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 bg-[#bb4c28] text-white font-semibold shadow-floating hover:-translate-y-0.5 hover:bg-[#a84322] transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-[#bb4c28] text-white font-semibold shadow-floating hover:-translate-y-0.5 hover:bg-[#a84322] transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#talk">Let's Talk About Your Firm</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 border border-inverse/40 text-inverse font-semibold hover:bg-inverse/10 min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-inverse/40 text-inverse font-semibold hover:bg-inverse/10 min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#how">Explore the CPA Partner Program</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+</div>
+<!-- /wp:group -->
+</section>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"mt-10 max-w-xl border-l-2 border-primary pl-4 text-sm text-inverse-muted"} -->
-<p class="mt-10 max-w-xl border-l-2 border-primary pl-4 text-sm text-inverse-muted"><strong class="text-inverse">Real people. Real conversations. Real collaboration.</strong> A dedicated U.S.-based team that works alongside your firm, supports your clients, and keeps you in the loop.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></section>
+<!-- wp:group {"tagName":"section","className":"cc-cpa-trust","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-cpa-trust">
+<!-- wp:paragraph {"className":"cc-container cc-cpa-trust__row"} -->
+<p class="cc-container cc-cpa-trust__row"><span><?php esc_html_e( 'Supporting CPA Firms Nationwide', 'cc-modern' ); ?></span><span class="cc-cpa-dot" aria-hidden="true">•</span><span><?php esc_html_e( 'Dedicated Bookkeeping Teams', 'cc-modern' ); ?></span><span class="cc-cpa-dot" aria-hidden="true">•</span><span><?php esc_html_e( 'Collaborative Financial Technology', 'cc-modern' ); ?></span></p>
+<!-- /wp:paragraph -->
+</section>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"border-b bg-secondary","layout":{"type":"default"}} -->
-<div class="wp-block-group border-b bg-secondary"><!-- wp:group {"className":"container-cc flex flex-col items-center justify-center gap-3 py-5 text-sm font-medium text-brand sm:flex-row sm:gap-10","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc flex flex-col items-center justify-center gap-3 py-5 text-sm font-medium text-brand sm:flex-row sm:gap-10"><!-- wp:paragraph -->
-<p>Supporting CPA Firms Nationwide</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"tagName":"section","className":"cc-section cc-section--dark cc-cpa-problem","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-section--dark cc-cpa-problem">
+<!-- wp:group {"className":"cc-container cc-cpa-split","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container cc-cpa-split">
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( "Your Team Wasn't Hired to", 'cc-modern' ); ?> <em><?php esc_html_e( 'Chase Missing Receipts.', 'cc-modern' ); ?></em></h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"cc-cpa-prose","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-prose">
+<?php
+echo cc_modern_cpa_p( __( 'Yet somehow, bookkeeping cleanup, unreconciled accounts, and last-minute client requests keep landing on your desk.', 'cc-modern' ), 'cc-cpa-lead--large' );
+echo cc_modern_cpa_p( __( 'Sound familiar?', 'cc-modern' ), 'cc-cpa-tagline cc-cpa-tagline--light' );
+echo cc_modern_cpa_p( __( 'You want to spend more time advising clients, developing tax strategies, and growing your practice. Instead, your team is untangling financial records and managing bookkeeping issues that should have been resolved months ago.', 'cc-modern' ), 'cc-cpa-lead--large' );
+echo cc_modern_cpa_p( __( "That's where Complete Controller comes in. We take care of the ongoing bookkeeping work so your firm can spend less time reacting and more time doing what it does best.", 'cc-modern' ), 'cc-cpa-lead--large cc-cpa-strong' );
+?>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"hidden text-primary sm:inline"} -->
-<p class="hidden text-primary sm:inline">•</p>
-<!-- /wp:paragraph -->
+<!-- wp:group {"tagName":"section","className":"cc-section cc-cpa-why cc-cpa-tinted","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-cpa-why cc-cpa-tinted">
+<!-- wp:group {"className":"cc-container","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container">
+<?php echo cc_modern_cpa_p( __( 'Why CPA firms partner with us', 'cc-modern' ), 'cc-eyebrow' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'More Capacity. Cleaner Books. Stronger Client Relationships.', 'cc-modern' ); ?></h2>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_p( __( "A great bookkeeping partnership should make your job easier, not create another relationship to manage. Here's what changes when Complete Controller joins your extended team.", 'cc-modern' ), 'cc-cpa-intro' ); ?>
+<!-- wp:group {"className":"cc-cpa-benefits","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-benefits">
+<?php foreach ( $cc_cpa_benefits as $cc_cpa_b ) : ?>
+<!-- wp:group {"tagName":"article","className":"cc-cpa-card","layout":{"type":"default"}} -->
+<article class="wp-block-group cc-cpa-card">
+<?php
+echo cc_modern_cpa_iconblock( $cc_cpa_b[0], 'cc-cpa-card__icon' );
+echo cc_modern_cpa_h3( $cc_cpa_b[1] );
+echo cc_modern_cpa_p( $cc_cpa_b[2] );
+?>
+</article>
+<!-- /wp:group -->
+<?php endforeach; ?>
+</div>
+<!-- /wp:group -->
+<?php echo cc_modern_cpa_buttons( array( array( __( 'Talk About Your Bookkeeping Challenges', 'cc-modern' ), $cc_cpa_talk, 'outline' ) ) ); ?>
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
 
+<!-- wp:group {"tagName":"section","anchor":"how","className":"cc-section cc-cpa-how","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section id="how" class="wp-block-group cc-section cc-cpa-how">
+<!-- wp:group {"className":"cc-container","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container">
+<?php echo cc_modern_cpa_p( __( 'How the partnership works', 'cc-modern' ), 'cc-eyebrow' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Your Clients. Your Relationships.', 'cc-modern' ); ?> <em><?php esc_html_e( 'Our Bookkeeping Expertise.', 'cc-modern' ); ?></em></h2>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_p( __( "We believe great CPA partnerships are built on collaboration, transparency, and clearly defined responsibilities. Here's how we work together.", 'cc-modern' ), 'cc-cpa-intro' ); ?>
+<!-- wp:group {"className":"cc-cpa-steps","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-steps">
+<?php foreach ( $cc_cpa_steps as $cc_cpa_i => $cc_cpa_s ) : ?>
+<!-- wp:group {"className":"cc-cpa-step","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-step">
+<?php
+echo cc_modern_cpa_p( (string) ( $cc_cpa_i + 1 ), 'cc-cpa-step__num' );
+echo cc_modern_cpa_h3( $cc_cpa_s[0] );
+echo cc_modern_cpa_p( $cc_cpa_s[1] );
+?>
+</div>
+<!-- /wp:group -->
+<?php endforeach; ?>
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cc-cpa-result","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-result">
+<!-- wp:paragraph {"className":"cc-cpa-result__text"} -->
+<p class="cc-cpa-result__text"><em><?php esc_html_e( 'The result?', 'cc-modern' ); ?></em> <?php esc_html_e( 'Less bookkeeping friction for your firm and a more consistent financial foundation for your clients.', 'cc-modern' ); ?></p>
+<!-- /wp:paragraph -->
+<?php echo cc_modern_cpa_buttons( array( array( __( 'Explore a CPA Partnership', 'cc-modern' ), $cc_cpa_talk, 'brand' ) ) ); ?>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"cc-section cc-cpa-handle cc-cpa-tinted","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-cpa-handle cc-cpa-tinted">
+<!-- wp:group {"className":"cc-container","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container">
+<?php echo cc_modern_cpa_p( __( 'What we handle', 'cc-modern' ), 'cc-eyebrow' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( "The Bookkeeping Work Your Team Shouldn't Have to Chase", 'cc-modern' ); ?></h2>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_p( __( "From catching up overdue accounts to maintaining ongoing financial records, Complete Controller helps keep your clients' books moving in the right direction.", 'cc-modern' ), 'cc-cpa-intro' ); ?>
+<!-- wp:group {"className":"cc-cpa-handles","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-handles">
+<?php foreach ( $cc_cpa_handles as $cc_cpa_h ) : ?>
+<!-- wp:group {"className":"cc-cpa-handle__item","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-handle__item">
+<?php echo cc_modern_cpa_iconblock( 'check', 'cc-cpa-tick' ); ?>
+<!-- wp:group {"className":"cc-cpa-handle__copy","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-handle__copy">
+<?php
+echo cc_modern_cpa_p( $cc_cpa_h[0], 'cc-cpa-handle__title' );
+echo cc_modern_cpa_p( $cc_cpa_h[1] );
+?>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<?php endforeach; ?>
+</div>
+<!-- /wp:group -->
+<?php
+echo cc_modern_cpa_p( __( "Services and responsibilities are established according to each client's needs.", 'cc-modern' ), 'cc-cpa-small' );
+echo cc_modern_cpa_p( __( "You focus on tax and advisory. We'll help keep the books ready for the conversation.", 'cc-modern' ), 'cc-cpa-tagline cc-cpa-tagline--brand' );
+?>
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"cc-section cc-cpa-testimonials","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-cpa-testimonials">
+<!-- wp:group {"className":"cc-container","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container">
+<?php echo cc_modern_cpa_p( __( 'CPA testimonials', 'cc-modern' ), 'cc-eyebrow' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( "Don't Just Take Our Word for It.", 'cc-modern' ); ?> <em><?php esc_html_e( 'Ask the CPAs.', 'cc-modern' ); ?></em></h2>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_p( __( 'CPA firms trust Complete Controller to support their clients, maintain organized financial records, and make day-to-day collaboration easier.', 'cc-modern' ), 'cc-cpa-intro' ); ?>
+<!-- wp:group {"className":"cc-cpa-quotes","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-quotes">
+<?php foreach ( $cc_cpa_testimonials as $cc_cpa_t ) : ?>
+<!-- wp:html -->
+<figure class="cc-cpa-quote">
+<span class="cc-cpa-stars" role="img" aria-label="<?php esc_attr_e( '5 out of 5 stars', 'cc-modern' ); ?>"><?php echo str_repeat( cc_modern_cpa_icon( 'star' ), 5 ); ?></span>
+<blockquote><p>&ldquo;<?php echo esc_html( $cc_cpa_t[2] ); ?>&rdquo;</p></blockquote>
+<figcaption><span class="cc-cpa-avatar" aria-hidden="true"><?php echo esc_html( substr( $cc_cpa_t[0], 0, 1 ) ); ?></span><span><span class="cc-cpa-quote__name"><?php echo esc_html( $cc_cpa_t[0] ); ?></span><span class="cc-cpa-quote__firm"><?php echo esc_html( $cc_cpa_t[1] ); ?></span></span></figcaption>
+</figure>
+<!-- /wp:html -->
+<?php endforeach; ?>
+</div>
+<!-- /wp:group -->
+<?php echo cc_modern_cpa_buttons( array( array( __( 'See What Other CPAs Are Saying', 'cc-modern' ), $cc_cpa_talk, 'outline' ) ) ); ?>
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"cc-section cc-section--dark cc-cpa-tech","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-section--dark cc-cpa-tech">
+<!-- wp:group {"className":"cc-container cc-cpa-split cc-cpa-split--center","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container cc-cpa-split cc-cpa-split--center">
+<!-- wp:group {"className":"cc-cpa-tech__copy","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-tech__copy">
+<?php echo cc_modern_cpa_p( __( 'Technology + human expertise', 'cc-modern' ), 'cc-eyebrow cc-cpa-eyebrow--accent' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Smart Technology. Experienced People.', 'cc-modern' ); ?> <em><?php esc_html_e( 'Better Collaboration.', 'cc-modern' ); ?></em></h2>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_p( __( 'Technology should make your work easier, not add another layer of complexity. Complete Controller combines cloud-based accounting technology with experienced bookkeeping professionals to help CPA firms and their clients stay connected to financial information.', 'cc-modern' ), 'cc-cpa-lead--large' ); ?>
+<!-- wp:group {"className":"cc-cpa-features","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-features">
+<?php foreach ( $cc_cpa_tech as $cc_cpa_f ) : ?>
+<!-- wp:group {"className":"cc-cpa-feature","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-feature">
+<?php echo cc_modern_cpa_iconblock( $cc_cpa_f[0], 'cc-cpa-feature__icon' ); ?>
+<!-- wp:group {"className":"cc-cpa-feature__copy","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-feature__copy">
+<?php
+echo cc_modern_cpa_h3( $cc_cpa_f[1], 'cc-cpa-feature__title' );
+echo cc_modern_cpa_p( $cc_cpa_f[2] );
+?>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+<?php endforeach; ?>
+</div>
+<!-- /wp:group -->
+<?php echo cc_modern_cpa_p( __( 'Because even the smartest technology works better when experienced people are behind it.', 'cc-modern' ), 'cc-cpa-tagline cc-cpa-tagline--light' ); ?>
+</div>
+<!-- /wp:group -->
+<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cc-cpa-tech__media"} -->
+<figure class="wp-block-image size-full cc-cpa-tech__media"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners/tech.jpg' ); ?>" alt="<?php esc_attr_e( 'Bookkeeping professional reviewing a client financial dashboard', 'cc-modern' ); ?>" width="1200" height="1200"/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","className":"cc-section cc-cpa-start","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-cpa-start">
+<!-- wp:group {"className":"cc-container","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container">
+<?php echo cc_modern_cpa_p( __( 'Getting started', 'cc-modern' ), 'cc-eyebrow' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( "Let's Start With", 'cc-modern' ); ?> <em><?php esc_html_e( 'One Client.', 'cc-modern' ); ?></em></h2>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_p( __( "You don't have to overhaul your practice or transition your entire client base to explore a partnership. Start with a conversation about one client who could benefit from better bookkeeping support.", 'cc-modern' ), 'cc-cpa-intro' ); ?>
+<?php echo cc_modern_cpa_h3( __( "Here's What Happens Next", 'cc-modern' ), 'cc-cpa-kicker' ); ?>
+<!-- wp:group {"className":"cc-cpa-startsteps","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-startsteps">
+<?php foreach ( $cc_cpa_start as $cc_cpa_i => $cc_cpa_s ) : ?>
+<!-- wp:group {"className":"cc-cpa-startstep","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-startstep">
+<?php
+/* translators: %d: step number. */
+echo cc_modern_cpa_p( sprintf( __( 'Step %d', 'cc-modern' ), $cc_cpa_i + 1 ), 'cc-eyebrow cc-cpa-eyebrow--accent' );
+?>
+<!-- wp:heading {"level":4} -->
+<h4 class="wp-block-heading"><?php echo esc_html( $cc_cpa_s[0] ); ?></h4>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_p( $cc_cpa_s[1], 'cc-cpa-small' ); ?>
+</div>
+<!-- /wp:group -->
+<?php endforeach; ?>
+</div>
+<!-- /wp:group -->
+<?php
+echo cc_modern_cpa_p( __( "No pressure to transition your entire client base. Just a practical conversation about making your firm's work easier.", 'cc-modern' ), 'cc-cpa-intro' );
+echo cc_modern_cpa_buttons(
+	array(
+		array( __( "Let's Talk About Your Firm", 'cc-modern' ), $cc_cpa_talk, '' ),
+		array( __( 'Request the CPA Partnership Guide', 'cc-modern' ), $cc_cpa_talk, 'outline', 'cc-cpa-guide' ),
+	)
+);
+?>
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"section","anchor":"faq","className":"cc-section cc-cpa-faq cc-cpa-tinted","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section id="faq" class="wp-block-group cc-section cc-cpa-faq cc-cpa-tinted">
+<!-- wp:group {"className":"cc-container cc-cpa-faq__grid","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container cc-cpa-faq__grid">
+<!-- wp:group {"className":"cc-cpa-faq__head","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-faq__head">
+<?php echo cc_modern_cpa_p( __( 'FAQ', 'cc-modern' ), 'cc-eyebrow' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Questions CPA Firms Ask Before Partnering With Us', 'cc-modern' ); ?></h2>
+<!-- /wp:heading -->
+<?php echo cc_modern_cpa_buttons( array( array( __( 'Talk With a Partnership Expert', 'cc-modern' ), $cc_cpa_talk, 'brand' ) ) ); ?>
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cc-cpa-faqs","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-cpa-faqs">
+<?php foreach ( $cc_cpa_faqs as $cc_cpa_f ) : ?>
+<!-- wp:details {"className":"cc-cpa-faq__item"} -->
+<details class="wp-block-details cc-cpa-faq__item"><summary><?php echo esc_html( $cc_cpa_f[0] ); ?></summary>
 <!-- wp:paragraph -->
-<p>Dedicated Bookkeeping Teams</p>
+<p><?php echo esc_html( $cc_cpa_f[1] ); ?></p>
 <!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"hidden text-primary sm:inline"} -->
-<p class="hidden text-primary sm:inline">•</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Collaborative Financial Technology</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad bg-brand text-inverse","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad bg-brand text-inverse"><!-- wp:group {"className":"container-cc grid gap-12 lg:grid-cols-2","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc grid gap-12 lg:grid-cols-2"><!-- wp:heading -->
-<h2 class="wp-block-heading">Your Team Wasn't Hired to <span class="italic text-primary">Chase Missing Receipts.</span></h2>
-<!-- /wp:heading -->
-
-<!-- wp:group {"className":"max-w-2xl space-y-5 text-lg leading-relaxed text-inverse-muted","layout":{"type":"default"}} -->
-<div class="wp-block-group max-w-2xl space-y-5 text-lg leading-relaxed text-inverse-muted"><!-- wp:paragraph -->
-<p>Yet somehow, bookkeeping cleanup, unreconciled accounts, and last-minute client requests keep landing on your desk.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"font-display text-2xl italic text-inverse"} -->
-<p class="font-display text-2xl italic text-inverse">Sound familiar?</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>You want to spend more time advising clients, developing tax strategies, and growing your practice. Instead, your team is untangling financial records and managing bookkeeping issues that should have been resolved months ago.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"text-inverse"} -->
-<p class="text-inverse">That's where Complete Controller comes in. We take care of the ongoing bookkeeping work so your firm can spend less time reacting and more time doing what it does best.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad bg-secondary","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad bg-secondary"><!-- wp:group {"className":"container-cc","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc"><!-- wp:paragraph {"className":"eyebrow text-brand-soft"} -->
-<p class="eyebrow text-brand-soft">Why CPA firms partner with us</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4 max-w-3xl"} -->
-<h2 class="wp-block-heading mt-4 max-w-3xl">More Capacity. Cleaner Books. Stronger Client Relationships.</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground"} -->
-<p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">A great bookkeeping partnership should make your job easier, not create another relationship to manage. Here's what changes when Complete Controller joins your extended team.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"className":"mt-14 grid gap-6 md:grid-cols-6","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-14 grid gap-6 md:grid-cols-6"><!-- wp:group {"className":"md:col-span-3 rounded-2xl border bg-card p-8 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group md:col-span-3 rounded-2xl border bg-card p-8 shadow-card"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-users h-8 w-8 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
-<!-- /wp:html -->
-
-<!-- wp:heading {"level":3,"className":"mt-6"} -->
-<h3 class="wp-block-heading mt-6">Expand Capacity Without Expanding Headcount</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-muted-foreground"} -->
-<p class="mt-3 text-muted-foreground">Support more clients without adding another full-time bookkeeper to your payroll. We provide ongoing bookkeeping support that helps your firm manage growing demand.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"md:col-span-3 rounded-2xl border bg-card p-8 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group md:col-span-3 rounded-2xl border bg-card p-8 shadow-card"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-shield-check h-8 w-8 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:heading {"level":3,"className":"mt-6"} -->
-<h3 class="wp-block-heading mt-6">Spend Less Time Cleaning Up Books</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-muted-foreground"} -->
-<p class="mt-3 text-muted-foreground">Reduce the scramble of missing transactions, unreconciled accounts, and inconsistent records. Organized bookkeeping helps your team work with more dependable financial information.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"md:col-span-2 rounded-2xl border bg-card p-8 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group md:col-span-2 rounded-2xl border bg-card p-8 shadow-card"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-calendar-check h-8 w-8 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect height="18" rx="2" width="18" x="3" y="4"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:heading {"level":3,"className":"mt-6"} -->
-<h3 class="wp-block-heading mt-6">Make Tax Season Less Reactive</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-muted-foreground"} -->
-<p class="mt-3 text-muted-foreground">When bookkeeping stays current throughout the year, your team can spend less time reconstructing financial activity and more time preparing returns and developing tax strategies.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"md:col-span-2 rounded-2xl border bg-card p-8 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group md:col-span-2 rounded-2xl border bg-card p-8 shadow-card"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-handshake h-8 w-8 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m11 17 2 2a1 1 0 1 0 3-3"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path><path d="m21 3 1 11h-2"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path><path d="M3 4h8"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:heading {"level":3,"className":"mt-6"} -->
-<h3 class="wp-block-heading mt-6">Keep Your Client Relationships Strong</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-muted-foreground"} -->
-<p class="mt-3 text-muted-foreground">You're the trusted advisor. We're the bookkeeping partner. We work directly with your clients while keeping your firm informed and involved in the financial picture.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"md:col-span-2 rounded-2xl border bg-card p-8 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group md:col-span-2 rounded-2xl border bg-card p-8 shadow-card"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-sparkles h-8 w-8 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
-<!-- /wp:html -->
-
-<!-- wp:heading {"level":3,"className":"mt-6"} -->
-<h3 class="wp-block-heading mt-6">Take High-Maintenance Bookkeeping Off Your Plate</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-muted-foreground"} -->
-<p class="mt-3 text-muted-foreground">Every firm has clients who need extra attention. We help organize their financial processes, address bookkeeping backlogs, and establish more consistent day-to-day support.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 border border-brand text-brand font-semibold hover:bg-brand-tint min-h-12 rounded-md px-6 py-3 text-sm mt-10 cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-brand text-brand font-semibold hover:bg-brand-tint min-h-12 rounded-md px-6 py-3 text-sm mt-10 cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#talk">Talk About Your Bookkeeping Challenges</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad","layout":{"type":"default"}} -->
-<section id="how" class="wp-block-group section-pad"><!-- wp:group {"className":"container-cc","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc"><!-- wp:paragraph {"className":"eyebrow text-brand-soft"} -->
-<p class="eyebrow text-brand-soft">How the partnership works</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4 max-w-3xl"} -->
-<h2 class="wp-block-heading mt-4 max-w-3xl">Your Clients. Your Relationships. <span class="italic text-primary">Our Bookkeeping Expertise.</span></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground"} -->
-<p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">We believe great CPA partnerships are built on collaboration, transparency, and clearly defined responsibilities. Here's how we work together.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list {"ordered":true,"className":"mt-14 divide-y border-y"} -->
-<ol class="wp-block-list mt-14 divide-y border-y"><!-- wp:list-item {"className":"grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"} -->
-<li class="grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"><span class="font-display text-6xl text-brand-soft">1</span><h3>You Introduce Us</h3><p class="text-muted-foreground">When a client needs bookkeeping support, you introduce Complete Controller as a trusted resource.</p></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item {"className":"grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"} -->
-<li class="grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"><span class="font-display text-6xl text-brand-soft">2</span><h3>We Learn What the Client Needs</h3><p class="text-muted-foreground">We evaluate the client's bookkeeping situation, identify outstanding issues, and discuss the support needed moving forward.</p></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item {"className":"grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"} -->
-<li class="grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"><span class="font-display text-6xl text-brand-soft">3</span><h3>We Handle the Day-to-Day Work</h3><p class="text-muted-foreground">Our team manages the agreed-upon bookkeeping responsibilities, including transaction management, reconciliations, and ongoing financial reporting.</p></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item {"className":"grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"} -->
-<li class="grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"><span class="font-display text-6xl text-brand-soft">4</span><h3>You Stay the Trusted Advisor</h3><p class="text-muted-foreground">Your firm continues providing tax, advisory, and strategic guidance while staying connected to the client's financial information.</p></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item {"className":"grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"} -->
-<li class="grid gap-4 py-8 md:grid-cols-[120px_1fr_1.4fr] md:items-baseline"><span class="font-display text-6xl text-brand-soft">5</span><h3>We Keep Working Together</h3><p class="text-muted-foreground">As your clients' needs evolve, we collaborate to support more organized financial operations and smoother communication.</p></li>
-<!-- /wp:list-item --></ol>
-<!-- /wp:list -->
-
-<!-- wp:group {"className":"mt-10 flex flex-col items-start gap-6 rounded-2xl bg-brand-tint p-8 md:flex-row md:items-center md:justify-between","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-10 flex flex-col items-start gap-6 rounded-2xl bg-brand-tint p-8 md:flex-row md:items-center md:justify-between"><!-- wp:paragraph {"className":"max-w-2xl font-display text-xl"} -->
-<p class="max-w-2xl font-display text-xl"><span class="italic">The result?</span> Less bookkeeping friction for your firm and a more consistent financial foundation for your clients.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 bg-brand text-inverse font-semibold hover:-translate-y-0.5 hover:bg-brand-dark transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-brand text-inverse font-semibold hover:-translate-y-0.5 hover:bg-brand-dark transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#talk">Explore a CPA Partnership</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad bg-secondary","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad bg-secondary"><!-- wp:group {"className":"container-cc","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc"><!-- wp:paragraph {"className":"eyebrow text-brand-soft"} -->
-<p class="eyebrow text-brand-soft">What we handle</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4 max-w-3xl"} -->
-<h2 class="wp-block-heading mt-4 max-w-3xl">The Bookkeeping Work Your Team Shouldn't Have to Chase</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground"} -->
-<p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">From catching up overdue accounts to maintaining ongoing financial records, Complete Controller helps keep your clients' books moving in the right direction.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"className":"mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><!-- wp:group {"className":"flex gap-4 rounded-xl border bg-card p-6","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4 rounded-xl border bg-card p-6"><!-- wp:group {"className":"mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-check h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-base font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-base font-semibold">Transaction management</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-sm text-muted-foreground"} -->
-<p class="mt-1 text-sm text-muted-foreground">Organizing and recording day-to-day financial activity.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex gap-4 rounded-xl border bg-card p-6","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4 rounded-xl border bg-card p-6"><!-- wp:group {"className":"mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-check h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-base font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-base font-semibold">Bank and account reconciliations</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-sm text-muted-foreground"} -->
-<p class="mt-1 text-sm text-muted-foreground">Helping identify discrepancies and maintain consistent records.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex gap-4 rounded-xl border bg-card p-6","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4 rounded-xl border bg-card p-6"><!-- wp:group {"className":"mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-check h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-base font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-base font-semibold">Monthly financial reporting</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-sm text-muted-foreground"} -->
-<p class="mt-1 text-sm text-muted-foreground">Providing organized financial information for business decisions and CPA review.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex gap-4 rounded-xl border bg-card p-6","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4 rounded-xl border bg-card p-6"><!-- wp:group {"className":"mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-check h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-base font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-base font-semibold">Bookkeeping cleanup and catch-up</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-sm text-muted-foreground"} -->
-<p class="mt-1 text-sm text-muted-foreground">Addressing backlogs, inconsistencies, and outstanding bookkeeping issues.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex gap-4 rounded-xl border bg-card p-6","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4 rounded-xl border bg-card p-6"><!-- wp:group {"className":"mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-check h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-base font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-base font-semibold">Ongoing bookkeeping management</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-sm text-muted-foreground"} -->
-<p class="mt-1 text-sm text-muted-foreground">Supporting regular financial workflows and record maintenance.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex gap-4 rounded-xl border bg-card p-6","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4 rounded-xl border bg-card p-6"><!-- wp:group {"className":"mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-inverse"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-check h-4 w-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 6 9 17l-5-5"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-base font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-base font-semibold">Collaborative financial access</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-sm text-muted-foreground"} -->
-<p class="mt-1 text-sm text-muted-foreground">Helping CPAs stay connected to the financial information they need.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:paragraph {"className":"mt-6 text-sm text-muted-foreground"} -->
-<p class="mt-6 text-sm text-muted-foreground">Services and responsibilities are established according to each client's needs.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"mt-8 font-display text-2xl italic text-brand"} -->
-<p class="mt-8 font-display text-2xl italic text-brand">You focus on tax and advisory. We'll help keep the books ready for the conversation.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad"><!-- wp:group {"className":"container-cc","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc"><!-- wp:paragraph {"className":"eyebrow text-brand-soft"} -->
-<p class="eyebrow text-brand-soft">CPA testimonials</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4 max-w-3xl"} -->
-<h2 class="wp-block-heading mt-4 max-w-3xl">Don't Just Take Our Word for It. <span class="italic text-primary">Ask the CPAs.</span></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground"} -->
-<p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">CPA firms trust Complete Controller to support their clients, maintain organized financial records, and make day-to-day collaboration easier.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"className":"mt-14 grid gap-6 lg:grid-cols-3","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-14 grid gap-6 lg:grid-cols-3"><!-- wp:group {"className":"flex flex-col rounded-2xl border bg-secondary p-8","layout":{"type":"default"}} -->
-<div class="wp-block-group flex flex-col rounded-2xl border bg-secondary p-8"><!-- wp:group {"className":"flex gap-1 text-primary","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-1 text-primary"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:quote {"className":"mt-5 flex-1 text-foreground"} -->
-<blockquote class="wp-block-quote mt-5 flex-1 text-foreground"><!-- wp:paragraph -->
-<p>"To start I gave Complete Controller one of my most challenging clients. That client used to call me all the time with one fire-drill after another. My best testimony to Complete Controller's expertise and ability to win over the toughest cases is just this: That client doesn't call me all the time anymore! They are a great resource for my firm."</p>
-<!-- /wp:paragraph --></blockquote>
-<!-- /wp:quote -->
-
-<!-- wp:group {"className":"mt-6 flex items-center gap-3 border-t pt-5","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-6 flex items-center gap-3 border-t pt-5"><!-- wp:paragraph {"className":"flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-inverse"} -->
-<p class="flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-inverse">B</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p><span class="block font-semibold">Bob King, CPA</span><span class="text-sm text-muted-foreground">Hall &amp; Company</span></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex flex-col rounded-2xl border bg-secondary p-8","layout":{"type":"default"}} -->
-<div class="wp-block-group flex flex-col rounded-2xl border bg-secondary p-8"><!-- wp:group {"className":"flex gap-1 text-primary","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-1 text-primary"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:quote {"className":"mt-5 flex-1 text-foreground"} -->
-<blockquote class="wp-block-quote mt-5 flex-1 text-foreground"><!-- wp:paragraph -->
-<p>"Complete Controller's work is clean and requires only very minimal adjustments. This makes our job easier. I can see why our client changed bookkeeping services."</p>
-<!-- /wp:paragraph --></blockquote>
-<!-- /wp:quote -->
-
-<!-- wp:group {"className":"mt-6 flex items-center gap-3 border-t pt-5","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-6 flex items-center gap-3 border-t pt-5"><!-- wp:paragraph {"className":"flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-inverse"} -->
-<p class="flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-inverse">J</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p><span class="block font-semibold">Jason Bennett, CPA</span><span class="text-sm text-muted-foreground">Baroldi &amp; Associates</span></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex flex-col rounded-2xl border bg-secondary p-8","layout":{"type":"default"}} -->
-<div class="wp-block-group flex flex-col rounded-2xl border bg-secondary p-8"><!-- wp:group {"className":"flex gap-1 text-primary","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-1 text-primary"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-star h-4 w-4 fill-current" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
-<!-- /wp:html --></div>
-<!-- /wp:group -->
-
-<!-- wp:quote {"className":"mt-5 flex-1 text-foreground"} -->
-<blockquote class="wp-block-quote mt-5 flex-1 text-foreground"><!-- wp:paragraph -->
-<p>"It sounds like we have referred several clients to Complete Controller and they are all happy. Everyone here knows who you are and what you do so we are referring all of our bookkeeping to Complete Controller. Thank you for your help and being a trusted resource to our clients."</p>
-<!-- /wp:paragraph --></blockquote>
-<!-- /wp:quote -->
-
-<!-- wp:group {"className":"mt-6 flex items-center gap-3 border-t pt-5","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-6 flex items-center gap-3 border-t pt-5"><!-- wp:paragraph {"className":"flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-inverse"} -->
-<p class="flex h-10 w-10 items-center justify-center rounded-full bg-brand font-display text-inverse">R</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p><span class="block font-semibold">Rob Henderson, CPA, MST</span><span class="text-sm text-muted-foreground">Windes</span></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 border border-brand text-brand font-semibold hover:bg-brand-tint min-h-12 rounded-md px-6 py-3 text-sm mt-10 cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-brand text-brand font-semibold hover:bg-brand-tint min-h-12 rounded-md px-6 py-3 text-sm mt-10 cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#talk">See What Other CPAs Are Saying</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad bg-brand-dark text-inverse","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad bg-brand-dark text-inverse"><!-- wp:group {"className":"container-cc grid items-center gap-14 lg:grid-cols-2","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc grid items-center gap-14 lg:grid-cols-2"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"eyebrow text-primary"} -->
-<p class="eyebrow text-primary">Technology + human expertise</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4"} -->
-<h2 class="wp-block-heading mt-4">Smart Technology. Experienced People. <span class="italic text-primary">Better Collaboration.</span></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-5 text-lg text-inverse-muted"} -->
-<p class="mt-5 text-lg text-inverse-muted">Technology should make your work easier, not add another layer of complexity. Complete Controller combines cloud-based accounting technology with experienced bookkeeping professionals to help CPA firms and their clients stay connected to financial information.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"className":"mt-10 space-y-7","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-10 space-y-7"><!-- wp:group {"className":"flex gap-4","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-chart-line mt-1 h-6 w-6 shrink-0 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-lg font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-lg font-semibold">Financial Visibility</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-inverse-muted"} -->
-<p class="mt-1 text-inverse-muted">Access organized financial records and reporting through our cloud-based platform, helping your team review client financial activity without unnecessary back-and-forth.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex gap-4","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-headset mt-1 h-6 w-6 shrink-0 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-lg font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-lg font-semibold">Real Human Support</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-inverse-muted"} -->
-<p class="mt-1 text-inverse-muted">Our U.S.-based bookkeeping professionals work directly with clients and collaborate with CPA partners when questions or financial issues arise.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"flex gap-4","layout":{"type":"default"}} -->
-<div class="wp-block-group flex gap-4"><!-- wp:html -->
-<svg aria-hidden="true" class="lucide lucide-bot mt-1 h-6 w-6 shrink-0 text-primary" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8V4H8"></path><rect height="12" rx="2" width="16" x="4" y="8"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg>
-<!-- /wp:html -->
-
-<!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:heading {"level":3,"className":"font-sans text-lg font-semibold"} -->
-<h3 class="wp-block-heading font-sans text-lg font-semibold">Meet CAS-i, Your AI Concierge</h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-1 text-inverse-muted"} -->
-<p class="mt-1 text-inverse-muted">CAS-i brings an additional layer of technology-enabled support to the Complete Controller experience, helping users access assistance and financial information.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:paragraph {"className":"mt-10 font-display text-xl italic"} -->
-<p class="mt-10 font-display text-xl italic">Because even the smartest technology works better when experienced people are behind it.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"w-full rounded-2xl object-cover shadow-floating"} -->
-<figure class="wp-block-image size-full w-full rounded-2xl object-cover shadow-floating"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners-new-tech.jpg' ); ?>" alt="Bookkeeping professional reviewing a client financial dashboard"/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad"><!-- wp:group {"className":"container-cc","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc"><!-- wp:paragraph {"className":"eyebrow text-brand-soft"} -->
-<p class="eyebrow text-brand-soft">Getting started</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4"} -->
-<h2 class="wp-block-heading mt-4">Let's Start With <span class="italic text-primary">One Client.</span></h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground"} -->
-<p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">You don't have to overhaul your practice or transition your entire client base to explore a partnership. Start with a conversation about one client who could benefit from better bookkeeping support.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":3,"className":"mt-12 font-sans text-sm font-bold uppercase tracking-widest text-brand"} -->
-<h3 class="wp-block-heading mt-12 font-sans text-sm font-bold uppercase tracking-widest text-brand">Here's What Happens Next</h3>
-<!-- /wp:heading -->
-
-<!-- wp:group {"className":"mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"><!-- wp:group {"className":"rounded-2xl border bg-card p-7 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group rounded-2xl border bg-card p-7 shadow-card"><!-- wp:paragraph {"className":"eyebrow text-primary"} -->
-<p class="eyebrow text-primary">Step 1</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":4,"className":"mt-3 font-display text-xl"} -->
-<h4 class="wp-block-heading mt-3 font-display text-xl">Tell Us What's Happening</h4>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-sm text-muted-foreground"} -->
-<p class="mt-3 text-sm text-muted-foreground">We'll learn about your firm, your clients, and the bookkeeping challenges creating extra work.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"rounded-2xl border bg-card p-7 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group rounded-2xl border bg-card p-7 shadow-card"><!-- wp:paragraph {"className":"eyebrow text-primary"} -->
-<p class="eyebrow text-primary">Step 2</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":4,"className":"mt-3 font-display text-xl"} -->
-<h4 class="wp-block-heading mt-3 font-display text-xl">Review a Sample Set of Books</h4>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-sm text-muted-foreground"} -->
-<p class="mt-3 text-sm text-muted-foreground">We'll review a sample set of client books at no cost to help identify bookkeeping needs and potential next steps.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"rounded-2xl border bg-card p-7 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group rounded-2xl border bg-card p-7 shadow-card"><!-- wp:paragraph {"className":"eyebrow text-primary"} -->
-<p class="eyebrow text-primary">Step 3</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":4,"className":"mt-3 font-display text-xl"} -->
-<h4 class="wp-block-heading mt-3 font-display text-xl">Explore the Right Support</h4>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-sm text-muted-foreground"} -->
-<p class="mt-3 text-sm text-muted-foreground">We'll discuss how Complete Controller can help and which responsibilities make sense to transition.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"rounded-2xl border bg-card p-7 shadow-card","layout":{"type":"default"}} -->
-<div class="wp-block-group rounded-2xl border bg-card p-7 shadow-card"><!-- wp:paragraph {"className":"eyebrow text-primary"} -->
-<p class="eyebrow text-primary">Step 4</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":4,"className":"mt-3 font-display text-xl"} -->
-<h4 class="wp-block-heading mt-3 font-display text-xl">Move Forward When You're Ready</h4>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-3 text-sm text-muted-foreground"} -->
-<p class="mt-3 text-sm text-muted-foreground">You decide which clients to introduce and when to begin.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:paragraph {"className":"mt-10 max-w-2xl text-muted-foreground"} -->
-<p class="mt-10 max-w-2xl text-muted-foreground">No pressure to transition your entire client base. Just a practical conversation about making your firm's work easier.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"className":"mt-8 flex flex-col gap-4 sm:flex-row","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-8 flex flex-col gap-4 sm:flex-row"><!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 bg-[#bb4c28] text-white font-semibold shadow-floating hover:-translate-y-0.5 hover:bg-[#a84322] transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-[#bb4c28] text-white font-semibold shadow-floating hover:-translate-y-0.5 hover:bg-[#a84322] transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#talk">Let's Talk About Your Firm</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 border border-brand text-brand font-semibold hover:bg-brand-tint min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-guide"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-brand text-brand font-semibold hover:bg-brand-tint min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-guide"><a class="wp-block-button__link wp-element-button" href="#talk">Request the CPA Partnership Guide</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad bg-secondary","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad bg-secondary"><!-- wp:group {"className":"container-cc grid gap-12 lg:grid-cols-[1fr_1.6fr]","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc grid gap-12 lg:grid-cols-[1fr_1.6fr]"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"eyebrow text-brand-soft"} -->
-<p class="eyebrow text-brand-soft">FAQ</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4"} -->
-<h2 class="wp-block-heading mt-4">Questions CPA Firms Ask Before Partnering With Us</h2>
-<!-- /wp:heading -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 bg-brand text-inverse font-semibold hover:-translate-y-0.5 hover:bg-brand-dark transition-all min-h-12 rounded-md px-6 py-3 text-sm mt-8 cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-brand text-inverse font-semibold hover:-translate-y-0.5 hover:bg-brand-dark transition-all min-h-12 rounded-md px-6 py-3 text-sm mt-8 cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#talk">Talk With a Partnership Expert</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"rounded-2xl border bg-card px-6","layout":{"type":"default"}} -->
-<div class="wp-block-group rounded-2xl border bg-card px-6"><!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>How does Complete Controller work with CPA firms?</summary><!-- wp:paragraph -->
-<p>Complete Controller provides outsourced bookkeeping and accounting support for clients referred by CPA firms. We manage the agreed-upon day-to-day bookkeeping responsibilities while the CPA firm continues handling tax, advisory, and strategic services.</p>
-<!-- /wp:paragraph --></details>
+</details>
 <!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>Will we lose control of our client relationships?</summary><!-- wp:paragraph -->
-<p>No. Your firm remains the client's trusted tax and advisory resource. Complete Controller works alongside your practice as a bookkeeping partner, with clear responsibilities and ongoing collaboration.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>Does Complete Controller offer white-label bookkeeping?</summary><!-- wp:paragraph -->
-<p>No. Complete Controller does not white-label its services. Clients are introduced to us as a trusted bookkeeping partner, creating transparency about who handles their financial records.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>Can you help with clients whose books are behind?</summary><!-- wp:paragraph -->
-<p>Yes. We work with clients who need bookkeeping cleanup, catch-up services, and ongoing financial management. We review their current records to determine the work needed to establish a more consistent bookkeeping process.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>Can we refer just one client?</summary><!-- wp:paragraph -->
-<p>Absolutely. You can start with one client and evaluate the partnership before introducing others.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>How does outsourcing bookkeeping help a CPA firm grow?</summary><!-- wp:paragraph -->
-<p>A reliable bookkeeping partner can help CPA firms support additional clients without building out the same level of internal bookkeeping capacity. It can also free up time for tax planning, advisory work, and client relationship management.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>Will our firm still have access to client financial information?</summary><!-- wp:paragraph -->
-<p>Complete Controller's cloud-based platform supports collaborative access to financial information, allowing CPA partners to review client records and work with the bookkeeping team.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>Is there a setup fee for referred clients?</summary><!-- wp:paragraph -->
-<p>Complete Controller currently describes a waived setup fee for direct CPA referrals. Specific pricing and engagement terms should be confirmed during the partnership conversation.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>What types of CPA firms benefit from this partnership?</summary><!-- wp:paragraph -->
-<p>CPA firms that want to reduce bookkeeping workload, support clients with ongoing accounting needs, minimize cleanup work, or dedicate more internal resources to tax and advisory services may benefit from working with Complete Controller.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details -->
-
-<!-- wp:details {"className":"cc-cpa-new-faq"} -->
-<details class="wp-block-details cc-cpa-new-faq"><summary>How do we get started?</summary><!-- wp:paragraph -->
-<p>Schedule a conversation with our team. We'll learn about your firm's needs, discuss potential client referrals, and explore how the partnership could work.</p>
-<!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group --></section>
+<?php endforeach; ?>
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
 <!-- /wp:group -->
 
-<!-- wp:group {"tagName":"section","className":"section-pad bg-brand text-inverse","layout":{"type":"default"}} -->
-<section class="wp-block-group section-pad bg-brand text-inverse"><!-- wp:group {"className":"container-cc max-w-4xl text-center","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc max-w-4xl text-center"><!-- wp:heading -->
-<h2 class="wp-block-heading">Your Next Growth Opportunity Shouldn't Come With <span class="italic text-primary">More Bookkeeping Headaches.</span></h2>
+<!-- wp:group {"tagName":"section","className":"cc-section cc-section--dark cc-cpa-cta","templateLock":"contentOnly","layout":{"type":"default"}} -->
+<section class="wp-block-group cc-section cc-section--dark cc-cpa-cta">
+<!-- wp:group {"className":"cc-container cc-cpa-narrow cc-cpa-centered","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container cc-cpa-narrow cc-cpa-centered">
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Your Next Growth Opportunity Shouldn\'t Come With', 'cc-modern' ); ?> <em><?php esc_html_e( 'More Bookkeeping Headaches.', 'cc-modern' ); ?></em></h2>
 <!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mx-auto mt-6 max-w-2xl text-lg text-inverse-muted"} -->
-<p class="mx-auto mt-6 max-w-2xl text-lg text-inverse-muted">You built your firm to help clients make smarter financial decisions, not spend every week tracking down transactions and cleaning up accounts. Let's give your team more room to do what it does best.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"mx-auto mt-4 max-w-2xl text-inverse-muted"} -->
-<p class="mx-auto mt-4 max-w-2xl text-inverse-muted">Complete Controller handles the bookkeeping. You keep the trusted advisor relationship. Together, we help your clients move forward with greater financial clarity.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"className":"mt-10 flex flex-col justify-center gap-4 sm:flex-row","layout":{"type":"default"}} -->
-<div class="wp-block-group mt-10 flex flex-col justify-center gap-4 sm:flex-row"><!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 bg-[#bb4c28] text-white font-semibold shadow-floating hover:-translate-y-0.5 hover:bg-[#a84322] transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 bg-[#bb4c28] text-white font-semibold shadow-floating hover:-translate-y-0.5 hover:bg-[#a84322] transition-all min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-talk"><a class="wp-block-button__link wp-element-button" href="#talk">Let's Talk About Your Firm</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons -->
-
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button {"className":"inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [\u0026_svg]:pointer-events-none [\u0026_svg]:size-4 [\u0026_svg]:shrink-0 border border-inverse/40 text-inverse font-semibold hover:bg-inverse/10 min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-guide"} -->
-<div class="wp-block-button inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 border border-inverse/40 text-inverse font-semibold hover:bg-inverse/10 min-h-12 rounded-md px-6 py-3 text-sm cc-cpa-new-guide"><a class="wp-block-button__link wp-element-button" href="#talk">Get the CPA Partnership Guide</a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<?php
+echo cc_modern_cpa_p( __( "You built your firm to help clients make smarter financial decisions, not spend every week tracking down transactions and cleaning up accounts. Let's give your team more room to do what it does best.", 'cc-modern' ), 'cc-cpa-lead--large' );
+echo cc_modern_cpa_p( __( 'Complete Controller handles the bookkeeping. You keep the trusted advisor relationship. Together, we help your clients move forward with greater financial clarity.', 'cc-modern' ) );
+echo cc_modern_cpa_buttons(
+	array(
+		array( __( "Let's Talk About Your Firm", 'cc-modern' ), $cc_cpa_talk, '' ),
+		array( __( 'Get the CPA Partnership Guide', 'cc-modern' ), $cc_cpa_talk, 'ghost', 'cc-cpa-guide' ),
+	)
+);
+echo cc_modern_cpa_p( __( 'Real people. Real conversations. Real collaboration.', 'cc-modern' ), 'cc-cpa-tagline cc-cpa-tagline--light' );
+?>
+</div>
+<!-- /wp:group -->
+</section>
 <!-- /wp:group -->
 
-<!-- wp:paragraph {"className":"mt-10 font-display italic text-inverse"} -->
-<p class="mt-10 font-display italic text-inverse">Real people. Real conversations. Real collaboration.</p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group -->
-
-<!-- wp:group {"tagName":"section","className":"section-pad scroll-mt-4","layout":{"type":"default"}} -->
-<section id="talk" class="wp-block-group section-pad scroll-mt-4"><!-- wp:group {"className":"container-cc grid gap-12 lg:grid-cols-[1fr_1.5fr]","layout":{"type":"default"}} -->
-<div class="wp-block-group container-cc grid gap-12 lg:grid-cols-[1fr_1.5fr]"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"eyebrow text-brand-soft"} -->
-<p class="eyebrow text-brand-soft">Start the conversation</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"className":"mt-4"} -->
-<h2 class="wp-block-heading mt-4">Talk With a Partnership Expert</h2>
+<!-- wp:group {"tagName":"section","anchor":"consultation","className":"cc-section cc-consultation cc-cpa-form","templateLock":"contentOnly","backgroundColor":"cc-light","layout":{"type":"default"}} -->
+<section id="consultation" class="wp-block-group cc-section cc-consultation cc-cpa-form has-cc-light-background-color has-background">
+<!-- wp:group {"className":"cc-container","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-container">
+<!-- wp:group {"className":"cc-grid cc-grid--prose cc-reveal","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-grid cc-grid--prose cc-reveal">
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<?php echo cc_modern_cpa_p( __( 'Start the conversation', 'cc-modern' ), 'cc-eyebrow' ); ?>
+<!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Talk With a Partnership Expert', 'cc-modern' ); ?></h2>
 <!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"mt-5 text-lg text-muted-foreground"} -->
-<p class="mt-5 text-lg text-muted-foreground">Tell us about your firm and the clients who could use better bookkeeping support. We'll take it from there.</p>
-<!-- /wp:paragraph --></div>
+<?php echo cc_modern_cpa_p( __( "Tell us about your firm and the clients who could use better bookkeeping support. We'll take it from there.", 'cc-modern' ), 'cc-cpa-lead--large' ); ?>
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"cc-form","layout":{"type":"default"}} -->
+<div class="wp-block-group cc-form">
+<!-- wp:html -->
+<form class="cc-consultation-form" data-cc-consultation data-cc-form-context="CPA partner enquiry" data-cc-submit-label="Let's Talk About Your Firm" novalidate>
+	<div class="cc-form-response" role="status" aria-live="polite" hidden></div>
+	<div class="cc-form-row">
+		<label><span>Full name *</span><input type="text" name="name" placeholder="Jane Doe" autocomplete="name" required></label>
+		<label><span>Work email *</span><input type="email" name="email" placeholder="you@firm.com" autocomplete="email" required></label>
+	</div>
+	<div class="cc-form-row">
+		<label><span>Phone *</span><input type="tel" name="phone" placeholder="(555) 123-4567" autocomplete="tel" required></label>
+		<label><span>Firm name</span><input type="text" name="company" placeholder="Your Firm Name" autocomplete="organization"></label>
+	</div>
+	<label><span>How many clients might you refer?</span><select name="clientsToRefer" data-cc-note="Clients they might refer"><option value="">Select an option</option><option>Just one to start</option><option>2–5</option><option>6–15</option><option>16+</option></select></label>
+	<label><span>Tell us what's happening</span><textarea name="message" rows="4" placeholder="Tell us about your firm and your clients..."></textarea></label>
+	<label class="cc-form-check"><input type="checkbox" name="wantsGuide" value="Yes" data-cc-note="Wants the CPA Partnership Guide"><span>Send me the CPA Partnership Guide</span></label>
+	<button type="submit">Let's Talk About Your Firm</button>
+</form>
+<!-- /wp:html -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
 <!-- /wp:group -->
 
-<!-- wp:shortcode -->
-[cc_cpa_partners_new_form]
-<!-- /wp:shortcode --></div>
-<!-- /wp:group --></section>
-<!-- /wp:group --></div>
+<?php
+$cc_cpa_schema = array(
+	'@context'   => 'https://schema.org',
+	'@type'      => 'FAQPage',
+	'mainEntity' => array_map(
+		function ( $f ) {
+			return array(
+				'@type'          => 'Question',
+				'name'           => $f[0],
+				'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ),
+			);
+		},
+		$cc_cpa_faqs
+	),
+);
+echo "<!-- wp:html -->\n<script type=\"application/ld+json\">" . str_replace( '</', '<\/', wp_json_encode( $cc_cpa_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ) . "</script>\n<!-- /wp:html -->\n";
+?>
+</div>
 <!-- /wp:group -->
