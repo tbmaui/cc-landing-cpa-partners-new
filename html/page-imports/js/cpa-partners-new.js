@@ -337,8 +337,12 @@
 					if ( ! result.ok ) {
 						throw new Error( 'HubSpot submission failed' );
 					}
+					var guideBox = form.querySelector( '[name="wantsGuide"]' );
+					var wantsGuide = !! ( guideBox && guideBox.checked );
 					form.reset();
-					showResponse( 'Thank you — our team will be in touch within 24 hours. A confirmation has been sent to your email.', false );
+					showResponse( wantsGuide
+						? 'Thank you — a partnership specialist will reach out within one business day. Your CPA Partnership Guide is on its way to your inbox.'
+						: 'Thank you — a partnership specialist will reach out within one business day.', false );
 				} )
 				.catch( function () {
 					showResponse( 'Something went wrong. Please try again or call us directly.', true );
