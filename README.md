@@ -40,6 +40,6 @@ python -m pip install -r tools/requirements-check.txt
 python tools/check-delivery.py --repo .
 ```
 
-The WordPress pattern passes block validation and PHP syntax checks. It has not yet been opened in a live WordPress editor. HTML layout checks cover 390, 768, 1024, 1440 and 1920px, with no horizontal overflow, broken images or font leaks into the host page. The form was tested with the HubSpot request intercepted, so no test leads were sent.
+The WordPress pattern passes block validation and PHP syntax checks, and opens with no invalid blocks in the WordPress block editor (cc-modern 1.3.18). HTML layout checks cover 390, 768, 1024, 1440 and 1920px, with no horizontal overflow, broken images or font leaks into the host page. The form was tested with the HubSpot request intercepted, so no test leads were sent.
 
 See `html/README.md` for asset paths and embedding. Follow `WRITING-STYLE.md` for copy changes.

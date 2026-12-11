@@ -160,7 +160,7 @@ $cc_cpa_faqs = array(
 <!-- wp:group {"tagName":"section","className":"cc-section cc-cpa-hero","templateLock":"contentOnly","layout":{"type":"default"}} -->
 <section class="wp-block-group cc-section cc-cpa-hero">
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cc-cpa-hero__media"} -->
-<figure class="wp-block-image size-full cc-cpa-hero__media"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners/hero.jpg' ); ?>" alt="<?php esc_attr_e( 'CPA and bookkeeper collaborating over client financials', 'cc-modern' ); ?>" width="1920" height="1088"/></figure>
+<figure class="wp-block-image size-full cc-cpa-hero__media"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners/hero.jpg' ); ?>" alt="<?php esc_attr_e( 'CPA and bookkeeper collaborating over client financials', 'cc-modern' ); ?>"/></figure>
 <!-- /wp:image -->
 <!-- wp:group {"className":"cc-container cc-cpa-hero__copy","layout":{"type":"default"}} -->
 <div class="wp-block-group cc-container cc-cpa-hero__copy">
@@ -383,7 +383,7 @@ echo cc_modern_cpa_p( $cc_cpa_f[2] );
 </div>
 <!-- /wp:group -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"cc-cpa-tech__media"} -->
-<figure class="wp-block-image size-full cc-cpa-tech__media"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners/tech.jpg' ); ?>" alt="<?php esc_attr_e( 'Bookkeeping professional reviewing a client financial dashboard', 'cc-modern' ); ?>" width="1200" height="1200"/></figure>
+<figure class="wp-block-image size-full cc-cpa-tech__media"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/cpa-partners/tech.jpg' ); ?>" alt="<?php esc_attr_e( 'Bookkeeping professional reviewing a client financial dashboard', 'cc-modern' ); ?>"/></figure>
 <!-- /wp:image -->
 </div>
 <!-- /wp:group -->
